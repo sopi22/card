@@ -229,7 +229,7 @@
      ========================================================= */
   const PROFILE = {
     name:  "Sophia",
-    bio:   "A short line about you goes here",
+    bio:   "IT Student · Web Design & Development",
     photo: PHOTO_DATA,   // your picture (stored in PHOTO_DATA just above)
 
     // A few sentences about you
@@ -237,15 +237,16 @@
 
     // Contact. Leave a line as "" to hide that button.
     phone: "+639993134587",
+    phoneDisplay: "0999 313 4587",    // how your number looks on the button
     email: "YOUR_EMAIL@gmail.com",
 
     links: [
-      { label: "Instagram", icon: "camera",    url: "https://www.instagram.com/ursoph.iaa" },
-      { label: "TikTok",    icon: "music",     url: "www.tiktok.com/@ursoph.iaa2" },
-      { label: "Facebook",  icon: "people",    url: "https://www.facebook.com/ursop.iaa" },
+      { label: "Instagram", icon: "camera",    url: "https://instagram.com/YOUR_USERNAME" },
+      { label: "TikTok",    icon: "music",     url: "https://tiktok.com/@YOUR_USERNAME" },
+      { label: "Facebook",  icon: "people",    url: "https://facebook.com/YOUR_USERNAME" },
       { label: "GitHub",    icon: "code",      url: "https://github.com/sopi22" },
-      { label: "LinkedIn",  icon: "briefcase", url: "http://www.linkedin.com/in/2-munar-jhoana-sophia-cardona-0a233a453" },
-      { label: "Email me",  icon: "mail",      url: "sophiamunar316@gmail.com" }
+      { label: "LinkedIn",  icon: "briefcase", url: "https://linkedin.com/in/YOUR_USERNAME" },
+      { label: "Email me",  icon: "mail",      url: "mailto:YOUR_EMAIL@gmail.com" }
     ]
   };
   /* ======================= END OF EDIT ===================== */
@@ -286,8 +287,10 @@
     return el;
   }
   if (PROFILE.phone) {
-    addContact("a", "📞 Call", el => el.href = "09993134587" + PROFILE.phone);
-    addContact("a", "💬 Text", el => el.href = "09993134587" + PROFILE.phone);
+    addContact("a", "📞 " + PROFILE.phoneDisplay, el => {
+      el.href = "tel:" + PROFILE.phone;
+      el.className = "wide";
+    });
   }
   addContact("button", "💗 Save my contact", el => {
     el.className = "wide";
